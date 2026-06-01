@@ -1,0 +1,150 @@
+.sidebar {
+
+  width: 280px;
+
+  min-height: 100vh;
+
+  background: linear-gradient(180deg,#00184f,#000a2d);
+
+  color: white;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  overflow: hidden;
+}
+
+
+/* LOGO */
+
+.logo-section {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 40px;
+}
+
+.logo-section img {
+
+  width: 55px;
+
+  height: 55px;
+
+  object-fit: contain;
+}
+
+.logo-section h2 {
+
+  margin: 0;
+
+  font-size: 30px;
+}
+
+.logo-section p {
+
+  margin-top: 4px;
+
+  color: #cbd5e1;
+}
+
+
+/* MENU */
+
+.menu-list {
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+
+  flex: 1;
+}
+
+.menu-list li {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 16px 18px;
+
+  border-radius: 16px;
+
+  margin-bottom: 14px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  font-size: 18px;
+
+  font-weight: 500;
+}
+
+.menu-list li:hover,
+.menu-list li.active {
+
+  background: #0f5eff;
+}
+
+.menu-list i {
+
+  font-size: 22px;
+}
+
+
+/* USER CARD */
+
+.user-card {
+
+  background: rgba(255,255,255,0.08);
+
+  border-radius: 20px;
+
+  padding: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.user-card img {
+
+  width: 55px;
+
+  height: 55px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+}
+
+.user-card h4 {
+
+  margin: 0;
+
+  font-size: 18px;
+}
+
+.user-card p {
+
+  margin-top: 4px;
+
+  color: #cbd5e1;
+}

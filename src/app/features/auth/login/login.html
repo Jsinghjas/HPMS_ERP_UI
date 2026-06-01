@@ -1,0 +1,50 @@
+<div class="login-container">
+
+  <!-- LEFT SIDE -->
+  <div class="left-section">
+    <div class="login-box">
+      <div class="logo-section">
+        <img src="assets/Images/logo.png" alt="logo">
+        <h1>Tech Software</h1>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" placeholder="Enter Username" [(ngModel)]="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter Password" [(ngModel)]="password">
+      </div>
+     
+    <button class="login-btn" type="button" (click)="login()" [disabled]="loading">
+      {{ loading ? 'Please Wait...' : 'Login' }}
+    </button>
+
+    <p *ngIf="errorMessage" class="error-text">
+      {{ errorMessage }}
+    </p>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="right-section">
+
+    <div class="content-area">
+
+      <h2>
+        A <span>Smarter</span> way to manage Hospitals and Patients.
+      </h2>
+
+      <button class="demo-btn">
+        Try Demo
+      </button>
+
+      <img src="assets/Images/hospital.png" alt="hospital">
+
+    </div>
+
+  </div>
+
+</div>

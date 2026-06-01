@@ -1,0 +1,50 @@
+.layout-wrapper {
+
+  display: flex;
+
+  min-height: 100vh;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background: #f4f7fb;
+}
+
+
+/* SIDEBAR FIX */
+
+app-sidebar {
+
+  width: 280px;
+
+  flex-shrink: 0;
+}
+
+
+/* MAIN AREA */
+
+.main-wrapper {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+
+/* PAGE CONTENT */
+
+.page-wrapper {
+
+  flex: 1;
+
+  padding: 20px;
+
+  overflow-y: auto;
+}
