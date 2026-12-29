@@ -1,0 +1,101 @@
+<section class="page-heading">
+  <div>
+    <div class="crumb">PATIENTS <span>/</span> DIRECTORY</div>
+    <h1>Patient registration</h1>
+    <p>Search, review and manage your registered patient records.</p>
+  </div>
+  <a class="primary-button" routerLink="/patients/new"><span>＋</span> Add patient</a>
+</section>
+
+@if (errorMessage()) {
+  <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+}
+@if (successMessage()) {
+  <div class="success-banner" role="status">{{ successMessage() }}</div>
+}
+
+<section class="directory-card">
+  <div class="filters">
+    <div class="search-row">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="Search ID, name, mobile or attendant..." [(ngModel)]="searchTerm" name="searchTerm" (ngModelChange)="pageIndex = 0" />
+      </label>
+      <button
+        class="advanced-filter-toggle"
+        type="button"
+        aria-label="Advanced filter"
+        title="Advanced filter"
+        [attr.aria-expanded]="advancedFiltersOpen()"
+        aria-controls="patient-advanced-filters"
+        (click)="toggleAdvancedFilters()"
+      >
+        <svg class="filter-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+      </button>
+      <span class="record-count">{{ filteredPatients.length }} records</span>
+    </div>
+    <div
+      class="advanced-filter-panel"
+      id="patient-advanced-filters"
+      role="region"
+      aria-label="Advanced patient filters"
+      [hidden]="!advancedFiltersOpen()"
+    >
+      <div class="advanced-filters">
+        <input type="text" placeholder="Patient name" aria-label="Patient name" [(ngModel)]="nameFilter" name="nameFilter" (ngModelChange)="pageIndex = 0" />
+        <input type="tel" placeholder="Mobile number" aria-label="Mobile number" [(ngModel)]="mobileFilter" name="mobileFilter" (ngModelChange)="pageIndex = 0" />
+        <select aria-label="Gender" [(ngModel)]="genderFilter" name="genderFilter" (ngModelChange)="pageIndex = 0">
+          <option value="">All genders</option>
+          @for (gender of genders; track gender) { <option [value]="gender">{{ genderLabel(gender) }}</option> }
+        </select>
+        <label class="date-filter"><span>From date</span><input type="date" aria-label="From date" [(ngModel)]="createdFrom" name="createdFrom" (ngModelChange)="pageIndex = 0" /></label>
+        <label class="date-filter"><span>To date</span><input type="date" aria-label="To date" [(ngModel)]="createdTo" name="createdTo" (ngModelChange)="pageIndex = 0" /></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th><button (click)="sortBy('id')">PATIENT ID <span>{{ sortKey === 'id' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th><button (click)="sortBy('fullName')">PATIENT <span>{{ sortKey === 'fullName' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th><button (click)="sortBy('mobileNo')">MOBILE NUMBER <span>{{ sortKey === 'mobileNo' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th><button (click)="sortBy('gender')">GENDER <span>{{ sortKey === 'gender' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th><button (click)="sortBy('dateOfBirth')">DATE OF BIRTH <span>{{ sortKey === 'dateOfBirth' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th><button (click)="sortBy('createdAt')">REGISTERED ON <span>{{ sortKey === 'createdAt' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕' }}</span></button></th>
+        <th>STATUS</th>
+      </tr></thead>
+      <tbody>
+        @if (loading()) {
+          <tr><td class="empty-state" colspan="7"><span class="spinner"></span> Loading patient records…</td></tr>
+        } @else if (pagePatients.length === 0) {
+          <tr><td class="empty-state" colspan="7">{{ patients().length === 0 ? 'No patient records found. Add a patient to get started.' : 'No patients match your search filters.' }}</td></tr>
+        } @else {
+          @for (patient of pagePatients; track patient.id) {
+            <tr>
+              <td><span class="patient-id">PT-{{ patient.id.toString().padStart(5, '0') }}</span></td>
+              <td><div class="patient-cell"><span class="patient-avatar">{{ patient.fullName.charAt(0).toUpperCase() }}</span><span><strong>{{ patient.fullName }}</strong><small>{{ patient.attendant || 'No attendant added' }}</small></span></div></td>
+              <td class="mobile-cell">{{ patient.mobileNo }}</td>
+              <td><span class="gender-pill">{{ genderLabel(patient.gender) }}</span></td>
+              <td class="date-cell">{{ formatDate(patient.dateOfBirth) }}</td>
+              <td class="date-cell">{{ formatDate(patient.createdAt) }}</td>
+              <td><span class="status-pill"><i></i> Registered</span></td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-footer">
+    <span>Showing <strong>{{ firstResult }}–{{ lastResult }}</strong> of <strong>{{ filteredPatients.length }}</strong> patients</span>
+    <div class="pagination">
+      <label>Rows
+        <select [ngModel]="pageSize" (ngModelChange)="changePageSize($event)" name="pageSize"><option [ngValue]="10">10</option><option [ngValue]="25">25</option><option [ngValue]="50">50</option></select>
+      </label>
+      <button type="button" aria-label="Previous page" [disabled]="pageIndex === 0" (click)="pageIndex = pageIndex - 1">‹</button>
+      <span>Page {{ pageIndex + 1 }} of {{ pageCount }}</span>
+      <button type="button" aria-label="Next page" [disabled]="pageIndex + 1 >= pageCount" (click)="pageIndex = pageIndex + 1">›</button>
+    </div>
+  </div>
+</section>

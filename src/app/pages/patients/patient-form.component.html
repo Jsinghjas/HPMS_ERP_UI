@@ -1,0 +1,65 @@
+<section class="page-heading">
+  <div>
+    <div class="crumb"><a routerLink="/patients">PATIENTS</a> <span>/</span> NEW REGISTRATION</div>
+    <h1>Register a patient</h1>
+    <p>Add a new patient record to your hospital directory.</p>
+  </div>
+  <div class="heading-actions">
+    <a class="back-link" routerLink="/patients"><span>←</span> Back to patients</a>
+    <span class="required-note"><i>*</i> Required fields</span>
+  </div>
+</section>
+
+@if (errorMessage()) {
+  <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+}
+
+<form #patientForm="ngForm" (ngSubmit)="patientForm.valid && submit()" novalidate>
+  <section class="form-card">
+    <div class="fields-grid">
+      <label class="field wide">
+        <span>Patient full name <i>*</i></span>
+        <input type="text" name="fullName" [(ngModel)]="patient.fullName" required maxlength="120" placeholder="Enter patient's full name" autocomplete="name" />
+        @if (patientForm.submitted && !patient.fullName.trim()) { <small class="field-error">Patient name is required.</small> }
+      </label>
+      <label class="field">
+        <span>Date of birth <i>*</i></span>
+        <input type="date" name="dateOfBirth" [(ngModel)]="patient.dateOfBirth" [max]="today" required />
+        @if (patientForm.submitted && !patient.dateOfBirth) { <small class="field-error">Date of birth is required.</small> }
+      </label>
+      <label class="field">
+        <span>Gender <i>*</i></span>
+        <select name="gender" [(ngModel)]="patient.gender" required>
+          @for (gender of genders; track gender.value) { <option [value]="gender.value">{{ gender.label }}</option> }
+        </select>
+      </label>
+      <label class="field">
+        <span>Mobile number <i>*</i></span>
+        <input type="tel" name="mobileNo" [(ngModel)]="patient.mobileNo" required minlength="7" maxlength="18" pattern="[0-9+() -]{7,18}" placeholder="Enter contact number" autocomplete="tel" />
+        @if (patientForm.submitted && !patientForm.controls['mobileNo']?.valid) { <small class="field-error">Enter a valid mobile number (7–18 characters).</small> }
+      </label>
+      <label class="field">
+        <span>Attendant / guardian</span>
+        <input type="text" name="attendant" [(ngModel)]="patient.attendant" maxlength="120" placeholder="Name of attendant (optional)" />
+      </label>
+      <label class="field wide">
+        <span>Address</span>
+        <textarea name="address" [(ngModel)]="patient.address" rows="3" maxlength="500" placeholder="Patient's residential address"></textarea>
+      </label>
+      <label class="field wide">
+        <span>Remarks</span>
+        <textarea name="remarks" [(ngModel)]="patient.remarks" rows="3" maxlength="1000" placeholder="Additional notes (optional)"></textarea>
+      </label>
+    </div>
+    <div class="form-footer">
+      <span class="form-note">Patient details are saved securely to your hospital records.</span>
+      <div class="form-actions">
+        <a class="cancel-button" routerLink="/patients">Cancel</a>
+        <button class="save-button" type="submit" [disabled]="saving()">
+          @if (saving()) { <span class="spinner"></span> Saving... }
+          @else { <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Save patient }
+        </button>
+      </div>
+    </div>
+  </section>
+</form>
