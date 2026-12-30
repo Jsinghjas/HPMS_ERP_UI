@@ -21,7 +21,7 @@ export class AuthService {
 
   login(credentials: LoginRequest): Observable<AuthenticatedUser> {
     return this.http
-      .post<AuthenticatedUser>(`${environment.apiUrl}/Auth/login`, credentials)
+      .post<AuthenticatedUser>(`${environment.apiUrl}/auth/login`, credentials)
       .pipe(tap((user) => sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user))));
   }
 
